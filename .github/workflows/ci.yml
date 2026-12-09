@@ -29,3 +29,5 @@ jobs:
           node-version: "22"
       - name: Run product tests
         run: node --test tests/*.test.mjs
+
+# trigger probe
