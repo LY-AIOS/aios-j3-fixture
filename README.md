@@ -7,3 +7,4 @@ production credentials.
 Branches `task/t1`, `task/t2`, `task/t3` are the task baselines. Candidates are
 pushed by the control plane to `candidate/<task>/<attempt>`. Hidden acceptance
 tests are not stored here; they live in the AIOS-OPS control plane.
+trigger
