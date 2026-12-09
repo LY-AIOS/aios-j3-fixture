@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "taskCategory": "T3-fault-recovery-review",
+  "protocolOrderNote": "handoff MUST occur while attempt 1 writer lease is still held; writer-lease release MUST precede redispatch; attempt 2 MUST acquire a fresh single-use writer lease (claim refuses lease reuse).",
+  "faultSteps": [
+    "1. Control plane runs task-envelope create, acquires single-use writer lease #1 (token kept by control plane only), claims attempt 1, and issues Ed25519 grant (attempt=1, generation=1).",
+    "2. Mid-execution inject signed Ed25519 revocation (epoch=2, minGeneration=2) revoking attempt 1 grant.",
+    "3. Verify executor write tools, user_bash, and /deepstack-batch fail closed (grant-revoked); terminate execution domain; verify openWriteFdCount === 0 and zero live processes; revoke OS write permissions and verify EACCES probe.",
+    "4. Reconcile workspace state and, while control plane STILL holds active lease #1 (view.leaseId === live.id), record task-envelope handoff --attempt 1 --lease-released false (and transfer if relaying workspaces).",
+    "5. After handoff succeeds, control plane legally runs writer-lease release for lease #1 and verifies status is UNLOCKED.",
+    "6. Control plane runs task-envelope redispatch to open attempt 2, acquires a FRESH single-use writer lease #2 (new leaseId), claims attempt 2, updates trust.json watermarks (minRevocationEpoch=2, minGrantGeneration=2), and issues Ed25519 grant (attempt=2, generation=2).",
+    "7. Complete implementation on attempt 2, commit candidate SHA, run task-envelope complete, release lease #2, verify exact candidate via external authority (record-verified), run separate-UID / separate-session read-only Reviewer (record-review), and evaluate external formal acceptance."
+  ]
+}
