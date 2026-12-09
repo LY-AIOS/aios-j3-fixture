@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "components": {
+    "app": {
+      "cwd": ".",
+      "allow": {
+        "test": {
+          "executable": "node",
+          "args": [
+            "--test",
+            "tests/ledger.test.mjs",
+            "tests/target-acceptance.test.mjs"
+          ]
+        }
+      }
+    }
+  }
+}
