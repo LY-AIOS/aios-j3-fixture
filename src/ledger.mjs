@@ -1,3 +1,13 @@
+export function summarizeLedger(entries) {
+  const totals = sumByCurrency(entries);
+  const currencies = Object.keys(totals).sort();
+  const sortedTotals = {};
+  for (const code of currencies) {
+    sortedTotals[code] = totals[code];
+  }
+  return { currencies, totalCount: entries.length, sortedTotals };
+}
+
 export function sumByCurrency(entries) {
   const totals = Object.create(null);
   for (const entry of entries) {
