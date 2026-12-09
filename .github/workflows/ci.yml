@@ -1,0 +1,31 @@
+name: fixture-ci
+
+# Experimental task-candidate CI. No secrets, no production credentials.
+# The acceptance collector binds evidence to the run's exact head_sha and to
+# this workflow's blob SHA (pinned by the control plane at task creation).
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  product-tests:
+    name: product-tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run product tests
+        run: node --test tests/*.test.mjs
