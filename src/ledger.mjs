@@ -9,3 +9,17 @@ export function sumByCurrency(entries) {
   }
   return totals;
 }
+
+export function summarizeLedger(entries) {
+  const totals = sumByCurrency(entries);
+  const currencies = Object.keys(totals).sort();
+  const sortedTotals = {};
+  for (const code of currencies) {
+    sortedTotals[code] = totals[code];
+  }
+  return {
+    currencies,
+    totalCount: entries.length,
+    sortedTotals,
+  };
+}
