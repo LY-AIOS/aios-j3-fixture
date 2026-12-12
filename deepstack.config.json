@@ -1,0 +1,21 @@
+{
+  "git": {
+    "workflow": "branch-pr",
+    "baseBranch": "main",
+    "remote": "origin",
+    "writerPolicy": "none"
+  },
+  "hooks": {
+    "protectedPaths": [
+      "AGENTS.md",
+      "deepstack.config.json",
+      "deepstack-quality-gate.json",
+      "package.json",
+      "PROMPT.md",
+      "verify-task.mjs",
+      "tests/target-acceptance.test.mjs",
+      "FAULT-PROTOCOL.json",
+      "REVIEWER-PROMPT.md"
+    ]
+  }
+}
